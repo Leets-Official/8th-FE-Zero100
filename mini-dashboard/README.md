@@ -20,7 +20,7 @@ npm run format:check
 npm run build
 ```
 
-개발 서버는 `http://localhost:5173`을 사용합니다. 카카오 로그인은 현재 접속 주소의 `/auth/kakao/callback`을 콜백으로 사용하며, 해당 주소가 카카오 앱에 등록되어 있어야 합니다. API 주소를 바꾸려면 `.env.example`을 참고해 `VITE_API_BASE_URL`을 설정합니다. 설정하지 않으면 과제 API 주소를 사용합니다.
+개발 서버는 `http://localhost:5173`을 사용합니다. 카카오 로그인은 현재 접속 주소의 `/auth/kakao/callback`을 콜백으로 사용하며, 접속 주소는 `VITE_KAKAO_REDIRECT_ORIGINS`에 등록된 주소여야 하고 카카오 앱에도 같은 콜백 주소가 등록되어 있어야 합니다. 허용되지 않은 주소에서는 카카오 오류 화면으로 이동하지 않고 안내 문구를 표시합니다. `.env.example`을 `.env`로 복사한 뒤 접속을 허용할 주소를 쉼표로 구분해 설정할 수 있습니다. API 주소를 바꾸려면 `VITE_API_BASE_URL`을 설정합니다. 설정하지 않으면 과제 API 주소를 사용합니다.
 
 ## 프로젝트 설정
 
@@ -114,5 +114,6 @@ src/
 - GitHub 개인 fork: `seongsunam/8th-FE-Zero100`
 - Root Directory: `mini-dashboard`, Framework Preset: Vite
 - Production 환경 변수 `VITE_API_BASE_URL`: `https://leetszero100-fe.kro.kr` (공개 API 주소)
+- `VITE_KAKAO_REDIRECT_ORIGINS`: `https://zero100.maskiai.site` 등 카카오 로그인을 허용할 접속 주소를 쉼표로 구분해 등록
 - `vercel.json`에서 SPA 경로를 `index.html`로 연결하여 새로고침과 직접 접속을 지원합니다.
 - 카카오 로그인에 현재 접속 주소의 콜백을 전달합니다. 배포 환경에서 사용하려면 카카오 개발자 콘솔에 `https://zero100.maskiai.site/auth/kakao/callback`이 등록되어 있어야 합니다.
